@@ -1,0 +1,12 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Logs and local caches
+*.log
+node_modules/
+
+# Local exports and temporary files
+*.wav.tmp
+export-output/

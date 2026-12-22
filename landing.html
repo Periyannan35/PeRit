@@ -1,0 +1,7452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#020510">
+
+<meta name="color-scheme" content="dark">
+
+<meta name="description"
+content="PeRit — A personal audio studio for real-time sound enhancement, immersive visualization, equalization and local music processing.">
+
+<meta property="og:title"
+content="PeRit — Hear the details. Feel the music.">
+
+<meta property="og:description"
+content="Rediscover your favorite music through a more personal listening experience.">
+
+<meta property="og:type" content="website">
+
+<title>PeRit — Hear the details. Feel the music.</title>
+
+<link rel="icon"
+href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23060d22'/%3E%3Cpath d='M12 29V35M22 20V44M32 10V54M42 20V44M52 29V35' fill='none' stroke='%239adfff' stroke-linecap='round' stroke-width='5'/%3E%3C/svg%3E">
+
+<style>
+
+/* ============================================================
+   PeRit
+   THE SOUND UNIVERSE
+   ============================================================ */
+
+:root {
+
+    --background: #02040b;
+
+    --deep: #030817;
+
+    --midnight: #071334;
+
+    --blue: #347cff;
+
+    --cyan: #69d9ff;
+
+    --ice: #c5e5ff;
+
+    --white: #f5f8ff;
+
+    --muted: #9aabcb;
+
+    --subtle: #7487aa;
+
+    --border: rgba(154,196,255,.14);
+
+    --glass: rgba(12,24,51,.35);
+
+    --max-width: 1220px;
+
+    --ease: cubic-bezier(.22,1,.36,1);
+
+}
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 110px;
+
+    background: var(--background);
+
+}
+
+body {
+
+    min-width: 290px;
+
+    color: var(--white);
+
+    background: var(--background);
+
+    font-family:
+        Inter,
+        "SF Pro Display",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+
+    text-rendering: optimizeLegibility;
+
+}
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 80% 30%,
+            rgba(11,48,119,.075),
+            transparent 62%
+        ),
+
+        radial-gradient(
+            ellipse at 10% 90%,
+            rgba(23,68,151,.055),
+            transparent 55%
+        );
+
+}
+
+::selection {
+
+    color: white;
+
+    background: #356fe6;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #02040b;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #1a2947;
+
+    border-radius: 20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #314c7b;
+
+}
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+button {
+
+    font: inherit;
+
+    color: inherit;
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+button,
+a {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+
+    outline: 2px solid #87ddff;
+
+    outline-offset: 6px;
+
+}
+
+svg {
+
+    display: block;
+
+    flex-shrink: 0;
+
+}
+
+p {
+
+    line-height: 1.8;
+
+}
+
+main,
+footer {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.container {
+
+    width: min(
+        var(--max-width),
+        calc(100% - 112px)
+    );
+
+    margin-inline: auto;
+
+}
+
+.section {
+
+    position: relative;
+
+    padding-block: 130px;
+
+}
+
+.section-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #8dbbff;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 2.7px;
+
+    text-transform: uppercase;
+
+}
+
+.section-label::before {
+
+    content: "";
+
+    width: 20px;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #79bcff
+    );
+
+}
+
+.section-label::after {
+
+    content: "";
+
+    width: 20px;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        #79bcff,
+        transparent
+    );
+
+}
+
+.section-title {
+
+    margin-top: 22px;
+
+    font-size: clamp(40px,5.3vw,78px);
+
+    font-weight: 550;
+
+    line-height: 1.08;
+
+    letter-spacing: -.065em;
+
+    text-wrap: balance;
+
+}
+
+.section-description {
+
+    font-size: clamp(16px,1.35vw,19px);
+
+    color: var(--muted);
+
+    max-width: 620px;
+
+    margin: 24px auto 0;
+
+}
+
+.center {
+
+    text-align: center;
+
+}
+
+.gradient-text {
+
+    color: #b5ddff;
+
+    background: linear-gradient(
+        110deg,
+        #f2f7ff 1%,
+        #c3ddff 27%,
+        #80b8ff 59%,
+        #6ee4ff 98%
+    );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+.glass {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(199,225,255,.068),
+            rgba(102,151,255,.012) 45%,
+            rgba(58,112,225,.04)
+        ),
+
+        rgba(5,12,29,.68);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.075),
+
+        0 30px 90px rgba(0,0,0,.16);
+
+    backdrop-filter: blur(23px);
+
+    -webkit-backdrop-filter: blur(23px);
+
+}
+
+#starfield {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+
+.js .reveal {
+
+    opacity: 0;
+
+    transform: translateY(40px);
+
+    transition:
+
+        opacity 1s var(--ease),
+
+        transform 1s var(--ease);
+
+}
+
+.js .reveal.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+.delay-1 {
+
+    transition-delay: .1s !important;
+
+}
+
+.delay-2 {
+
+    transition-delay: .2s !important;
+
+}
+
+.delay-3 {
+
+    transition-delay: .3s !important;
+
+}
+
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.nav-shell {
+
+    position: fixed;
+
+    top: 22px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(
+        1280px,
+        calc(100% - 72px)
+    );
+
+    z-index: 100;
+
+    transition:
+
+        top .5s var(--ease),
+
+        width .5s var(--ease);
+
+}
+
+.nav-shell.scrolled {
+
+    top: 13px;
+
+    width: min(
+        1150px,
+        calc(100% - 72px)
+    );
+
+}
+
+.navigation {
+
+    width: 100%;
+
+    min-height: 74px;
+
+    padding: 12px 15px 12px 23px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    border-radius: 25px;
+
+    background:
+
+        linear-gradient(
+            118deg,
+            rgba(255,255,255,.055),
+            transparent 48%,
+            rgba(117,173,255,.038)
+        ),
+
+        rgba(3,8,21,.58);
+
+    border: 1px solid rgba(187,215,255,.15);
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.09),
+
+        0 18px 55px rgba(0,0,0,.2);
+
+    backdrop-filter:
+        blur(30px)
+        saturate(145%);
+
+    -webkit-backdrop-filter:
+        blur(30px)
+        saturate(145%);
+
+}
+
+.brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+
+}
+
+.brand-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 15px;
+
+    color: #bdeaff;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(175,219,255,.17),
+            rgba(42,100,201,.075)
+        );
+
+    border: 1px solid rgba(157,204,255,.23);
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.2),
+
+        0 0 24px rgba(51,124,255,.12);
+
+}
+
+.brand-icon svg {
+
+    width: 29px;
+
+    height: 29px;
+
+}
+
+.brand-copy {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    line-height: 1;
+
+    gap: 6px;
+
+}
+
+.brand-name {
+
+    font-weight: 800;
+
+    font-size: 27px;
+
+    letter-spacing: -1.35px;
+
+}
+
+.brand-full {
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.65px;
+
+    color: #92a6ca;
+
+    white-space: nowrap;
+
+}
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: clamp(22px,3vw,43px);
+
+}
+
+.nav-links a {
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    color: #a1b1d0;
+
+    transition: color .25s;
+
+    white-space: nowrap;
+
+}
+
+.nav-links a:hover {
+
+    color: white;
+
+}
+
+.nav-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.nav-button {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 15px 22px;
+
+    border-radius: 16px;
+
+    border: 1px solid rgba(162,207,255,.23);
+
+    background:
+
+        linear-gradient(
+            130deg,
+            rgba(106,166,255,.16),
+            rgba(66,121,255,.07)
+        );
+
+    color: #dfedff;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition:
+
+        background .3s,
+
+        border-color .3s,
+
+        transform .3s var(--ease);
+
+}
+
+.nav-button:hover {
+
+    transform: translateY(-2px);
+
+    border-color: rgba(147,207,255,.55);
+
+    background: rgba(79,144,255,.22);
+
+}
+
+.mobile-toggle {
+
+    display: none;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 13px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid rgba(176,204,255,.13);
+
+}
+
+.mobile-menu {
+
+    margin-top: 10px;
+
+    padding: 12px;
+
+    border-radius: 22px;
+
+    background: rgba(5,12,29,.95);
+
+}
+
+.mobile-menu[hidden] {
+
+    display: none;
+
+}
+
+.mobile-menu a {
+
+    display: block;
+
+    padding: 16px 18px;
+
+    color: #c1d3f1;
+
+    border-radius: 13px;
+
+    font-size: 15px;
+
+}
+
+.mobile-menu a:hover {
+
+    background: rgba(109,160,255,.1);
+
+}
+
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero {
+
+    min-height: 1020px;
+
+    min-height: max(950px,100svh);
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    text-align: center;
+
+}
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -5;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 80%,
+            rgba(20,79,205,.24),
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 50% 47%,
+            rgba(27,65,150,.11),
+            transparent 57%
+        ),
+
+        radial-gradient(
+            ellipse at 95% 68%,
+            rgba(15,68,168,.09),
+            transparent 50%
+        );
+
+}
+
+.hero-copy {
+
+    width: min(1150px,95%);
+
+    position: relative;
+
+    z-index: 10;
+
+    padding-top: clamp(175px,20vh,270px);
+
+}
+
+.hero-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 11px;
+
+    padding: 11px 19px;
+
+    border-radius: 50px;
+
+    background: rgba(50,98,195,.07);
+
+    border: 1px solid rgba(137,192,255,.17);
+
+    box-shadow: inset 0 1px rgba(255,255,255,.045);
+
+    color: #a9cdff;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    letter-spacing: .8px;
+
+    animation: heroEntrance 1.1s var(--ease) both;
+
+}
+
+.light-dot {
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #c0f4ff;
+
+    box-shadow:
+
+        0 0 7px #79deff,
+
+        0 0 18px #347cff,
+
+        0 0 25px #347cff;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+}
+
+.hero h1 {
+
+    margin-top: 30px;
+
+    font-size: clamp(66px,8.05vw,125px);
+
+    font-weight: 550;
+
+    line-height: 1.005;
+
+    letter-spacing: -.078em;
+
+    text-wrap: balance;
+
+    animation: heroEntrance 1.25s .1s var(--ease) both;
+
+}
+
+.hero h1 span {
+
+    display: inline-block;
+
+    padding: 0 .075em .11em;
+
+}
+
+.hero h1 .first {
+
+    color: #f1f5ff;
+
+}
+
+.hero h1 .second {
+
+    background:
+
+        linear-gradient(
+            110deg,
+            #e7f2ff 5%,
+            #9ec9ff 40%,
+            #71aaff 68%,
+            #84edff 100%
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(
+        0 0 35px rgba(72,153,255,.18)
+    );
+
+}
+
+.hero-description {
+
+    max-width: 610px;
+
+    margin: 18px auto 0;
+
+    color: #a6b6d2;
+
+    font-size: clamp(17px,1.5vw,21px);
+
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    text-wrap: balance;
+
+    animation: heroEntrance 1.25s .22s var(--ease) both;
+
+}
+
+.hero-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 36px;
+
+    animation: heroEntrance 1.25s .32s var(--ease) both;
+
+}
+
+.button-primary {
+
+    min-height: 61px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 0 29px;
+
+    border-radius: 18px;
+
+    color: #06142c;
+
+    background:
+
+        linear-gradient(
+            112deg,
+            #ffffff,
+            #d5ecff 45%,
+            #90d9ff
+        );
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: -.2px;
+
+    box-shadow:
+
+        inset 0 1px 1px white,
+
+        0 8px 30px rgba(49,129,255,.25),
+
+        0 0 65px rgba(48,124,255,.13);
+
+    transition:
+
+        box-shadow .4s,
+
+        transform .4s var(--ease);
+
+}
+
+.button-primary:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+
+        0 12px 45px rgba(50,137,255,.43),
+
+        0 0 95px rgba(37,116,255,.2);
+
+}
+
+.button-primary svg {
+
+    transition: transform .4s var(--ease);
+
+}
+
+.button-primary:hover svg {
+
+    transform: translateX(4px);
+
+}
+
+.button-secondary {
+
+    min-height: 61px;
+
+    padding: 0 25px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    border: 1px solid rgba(181,212,255,.19);
+
+    border-radius: 18px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.055),
+            rgba(151,185,255,.025)
+        );
+
+    color: #deebff;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    transition:
+
+        transform .4s var(--ease),
+
+        border-color .3s,
+
+        background .3s;
+
+}
+
+.button-secondary:hover {
+
+    transform: translateY(-4px);
+
+    border-color: rgba(138,197,255,.44);
+
+    background: rgba(124,172,255,.11);
+
+}
+
+.hero-note {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    color: #879fc5;
+
+    margin-top: 23px;
+
+    font-size: 12px;
+
+    animation: heroEntrance 1.2s .43s var(--ease) both;
+
+}
+
+.hero-note .separator {
+
+    width: 3px;
+
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #7798c9;
+
+}
+
+@keyframes heroEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(32px);
+
+        filter: blur(9px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+/* ============================================================
+   CELESTIAL PLANETARY HORIZON
+   ============================================================ */
+
+.horizon {
+
+    position: absolute;
+
+    z-index: -3;
+
+    width: 100%;
+
+    height: 54%;
+
+    left: 0;
+
+    bottom: 0;
+
+    pointer-events: none;
+
+    isolation: isolate;
+
+}
+
+.horizon-atmosphere {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 79%,
+            rgba(71,153,255,.44),
+            rgba(22,89,224,.21) 30%,
+            transparent 70%
+        );
+
+    filter: blur(30px);
+
+}
+
+.planet {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 58%;
+
+    width: max(155%,1800px);
+
+    height: max(71vw,770px);
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 0%,
+            #225ece 0%,
+            #112f73 4%,
+            #091736 12%,
+            #040a1b 23%,
+            #02040b 40%
+        );
+
+    border-top: 1px solid rgba(194,236,255,.92);
+
+    box-shadow:
+
+        0 -2px 4px rgba(188,238,255,.97),
+
+        0 -5px 17px rgba(91,192,255,.84),
+
+        0 -15px 48px rgba(35,111,255,.7),
+
+        0 -40px 120px rgba(31,88,255,.34),
+
+        0 -60px 210px rgba(23,77,220,.15),
+
+        inset 0 5px 16px rgba(135,218,255,.29),
+
+        inset 0 17px 45px rgba(36,116,255,.26);
+
+}
+
+.planet::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 30%;
+
+    top: -3px;
+
+    width: 40%;
+
+    height: 7px;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            white,
+            #b3e9ff 19%,
+            rgba(93,187,255,.7) 43%,
+            transparent 73%
+        );
+
+    filter: blur(3px);
+
+    border-radius: 50%;
+
+}
+
+.horizon-flare {
+
+    position: absolute;
+
+    width: 68%;
+
+    left: 16%;
+
+    top: 57.5%;
+
+    height: 2px;
+
+    z-index: 2;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #6ec6ff 32%,
+            white 50%,
+            #6ec6ff 68%,
+            transparent
+        );
+
+    box-shadow:
+
+        0 0 25px #499eff,
+
+        0 0 50px #3786ff;
+
+    opacity: .7;
+
+    filter: blur(1px);
+
+}
+
+.horizon-sun {
+
+    position: absolute;
+
+    width: 22%;
+
+    height: 24%;
+
+    left: 39%;
+
+    top: 45.7%;
+
+    z-index: 3;
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            rgba(237,252,255,.78),
+            rgba(104,206,255,.28) 15%,
+            rgba(51,133,255,.14) 36%,
+            transparent 70%
+        );
+
+    animation: atmosphericBreath 8s ease-in-out infinite;
+
+}
+
+@keyframes atmosphericBreath {
+
+    0%,100% {
+
+        opacity: .68;
+
+        transform: scale(.95);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform: scale(1.15);
+
+    }
+
+}
+
+#heroWave {
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: 4%;
+
+    width: 100%;
+
+    height: 32%;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    opacity: .87;
+
+}
+
+.hero-fade {
+
+    position: absolute;
+
+    inset: auto 0 0;
+
+    height: 20%;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            transparent,
+            #02040b
+        );
+
+    z-index: 0;
+
+    pointer-events: none;
+
+}
+
+.scroll-cue {
+
+    position: absolute;
+
+    z-index: 6;
+
+    bottom: 38px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+
+    white-space: nowrap;
+
+    color: #829dcc;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+}
+
+.scroll-line {
+
+    width: 1px;
+
+    height: 44px;
+
+    background: rgba(121,175,255,.2);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.scroll-line::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -22px;
+
+    left: 0;
+
+    width: 1px;
+
+    height: 22px;
+
+    background: linear-gradient(
+        transparent,
+        #b9eaff
+    );
+
+    animation: scrollLine 2.5s ease-in-out infinite;
+
+}
+
+@keyframes scrollLine {
+
+    0% {
+
+        transform: translateY(0);
+
+    }
+
+    100% {
+
+        transform: translateY(70px);
+
+    }
+
+}
+
+
+/* ============================================================
+   INTRODUCTION
+   ============================================================ */
+
+.introduction {
+
+    padding-top: 100px;
+
+    padding-bottom: 75px;
+
+}
+
+.intro-title {
+
+    max-width: 1020px;
+
+    margin: 0 auto;
+
+    font-size: clamp(34px,5vw,68px);
+
+    line-height: 1.23;
+
+    letter-spacing: -.055em;
+
+    text-wrap: balance;
+
+    font-weight: 500;
+
+    color: #7286aa;
+
+}
+
+.intro-title strong {
+
+    color: #f1f6ff;
+
+    font-weight: 550;
+
+}
+
+.intro-title em {
+
+    font-style: normal;
+
+    color: #91c8ff;
+
+}
+
+.intro-description {
+
+    max-width: 620px;
+
+    margin: 30px auto 0;
+
+    color: var(--muted);
+
+    font-size: 18px;
+
+}
+
+
+/* ============================================================
+   INTERACTIVE VISUALIZATION
+   ============================================================ */
+
+.experience {
+
+    padding-top: 110px;
+
+}
+
+.experience-stage {
+
+    position: relative;
+
+    border-radius: 38px;
+
+    min-height: 635px;
+
+    margin-top: 65px;
+
+    padding: 35px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    border: 1px solid rgba(151,198,255,.19);
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 53%,
+            rgba(27,90,209,.18),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(175,208,255,.045),
+            transparent 40%,
+            rgba(49,102,203,.05)
+        ),
+
+        #030816;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.11),
+
+        0 50px 130px rgba(0,0,0,.25);
+
+}
+
+.experience-stage::before {
+
+    content: "";
+
+    width: 75%;
+
+    height: 1px;
+
+    position: absolute;
+
+    top: 0;
+
+    left: 12.5%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(160,218,255,.55),
+            transparent
+        );
+
+}
+
+.experience-stage::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 65%;
+
+    height: 70%;
+
+    background: rgba(32,91,210,.075);
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    z-index: -1;
+
+    pointer-events: none;
+
+}
+
+.experience-top {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.experience-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #9bb8e2;
+
+}
+
+.experience-number {
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: #7793bd;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+#experienceCanvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: 425px;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+.experience-bottom {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    position: relative;
+
+    z-index: 3;
+
+    width: 100%;
+
+    gap: 21px;
+
+}
+
+.mode-selector {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 6px;
+
+    border-radius: 100px;
+
+    border: 1px solid rgba(178,212,255,.19);
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.09),
+
+        0 6px 22px rgba(0,0,0,.18);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.02)
+        ),
+
+        rgba(5,13,31,.75);
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    max-width: 100%;
+
+}
+
+.mode-button {
+
+    min-width: 89px;
+
+    padding: 14px 21px;
+
+    border-radius: 100px;
+
+    color: #9cafcf;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    background: transparent;
+
+    white-space: nowrap;
+
+    transition:
+
+        color .3s,
+
+        background .3s,
+
+        box-shadow .3s;
+
+}
+
+.mode-button:hover {
+
+    color: white;
+
+    background: rgba(255,255,255,.055);
+
+}
+
+.mode-button[aria-pressed="true"] {
+
+    color: #06142c;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            #ffffff,
+            #d7efff 55%,
+            #a1d4ff
+        );
+
+    box-shadow:
+
+        inset 0 1px white,
+
+        0 3px 18px rgba(79,160,255,.32);
+
+    font-weight: 650;
+
+}
+
+.preview-note {
+
+    color: #768fb7;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+}
+
+.preview-description {
+
+    text-align: center;
+
+    max-width: 630px;
+
+    margin: 33px auto 0;
+
+    color: #a4b9da;
+
+    font-size: 17px;
+
+    min-height: 56px;
+
+}
+
+
+/* ============================================================
+   FEATURE PRESENTATION
+   ============================================================ */
+
+.features {
+
+    position: relative;
+
+}
+
+.features::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 15%;
+
+    width: 55%;
+
+    height: 67%;
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            rgba(29,86,201,.075),
+            transparent 66%
+        );
+
+    pointer-events: none;
+
+}
+
+.feature-heading {
+
+    margin-bottom: 70px;
+
+}
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(12,minmax(0,1fr));
+
+    gap: 20px;
+
+}
+
+.feature-card {
+
+    min-height: 320px;
+
+    padding: 38px;
+
+    border-radius: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    display: flex;
+
+    flex-direction: column;
+
+    transition:
+
+        transform .5s var(--ease),
+
+        border-color .4s;
+
+}
+
+.feature-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: rgba(139,193,255,.36);
+
+}
+
+.feature-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            350px circle at var(--mx,50%) var(--my,50%),
+            rgba(83,149,255,.09),
+            transparent 65%
+        );
+
+    opacity: 0;
+
+    transition: opacity .5s;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.feature-card:hover::before {
+
+    opacity: 1;
+
+}
+
+.feature-card.large {
+
+    grid-column: span 7;
+
+    min-height: 410px;
+
+}
+
+.feature-card.medium {
+
+    grid-column: span 5;
+
+    min-height: 410px;
+
+}
+
+.feature-card.small {
+
+    grid-column: span 4;
+
+}
+
+.feature-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 17px;
+
+    display: grid;
+
+    place-items: center;
+
+    color: #a7d9ff;
+
+    border: 1px solid rgba(145,198,255,.19);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(135,191,255,.12),
+            rgba(62,114,207,.035)
+        );
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.1),
+
+        0 0 24px rgba(41,111,240,.05);
+
+}
+
+.feature-icon svg {
+
+    width: 25px;
+
+    height: 25px;
+
+}
+
+.feature-card h3 {
+
+    font-size: clamp(23px,2.1vw,31px);
+
+    font-weight: 550;
+
+    letter-spacing: -.04em;
+
+    margin-top: 28px;
+
+    line-height: 1.2;
+
+}
+
+.feature-card p {
+
+    margin-top: 14px;
+
+    font-size: 16px;
+
+    color: var(--muted);
+
+    max-width: 400px;
+
+}
+
+.equalizer-art {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    gap: 16px;
+
+    width: 95%;
+
+    height: 120px;
+
+    margin: 32px auto 0;
+
+}
+
+.equalizer-art span {
+
+    width: 6px;
+
+    height: var(--height);
+
+    background:
+
+        linear-gradient(
+            to top,
+            rgba(49,117,255,.08),
+            #4384ff,
+            #a3ebff
+        );
+
+    border-radius: 10px;
+
+    transform-origin: center bottom;
+
+    box-shadow: 0 0 13px rgba(73,164,255,.18);
+
+    animation: eqFloat var(--duration)
+        ease-in-out infinite alternate;
+
+    animation-delay: var(--delay);
+
+}
+
+@keyframes eqFloat {
+
+    from {
+
+        transform: scaleY(.48);
+
+        opacity: .6;
+
+    }
+
+    to {
+
+        transform: scaleY(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+.headphone-art {
+
+    margin: 27px auto 0;
+
+    width: 145px;
+
+    height: 145px;
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+.headphone-art svg {
+
+    width: 95px;
+
+    height: 95px;
+
+    color: #a9d9ff;
+
+    filter: drop-shadow(
+        0 0 20px rgba(71,157,255,.4)
+    );
+
+}
+
+.headphone-art::before,
+.headphone-art::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(105,174,255,.23);
+
+    animation: headphonePulse 5s infinite ease-out;
+
+}
+
+.headphone-art::after {
+
+    animation-delay: -2.5s;
+
+}
+
+@keyframes headphonePulse {
+
+    0% {
+
+        transform: scale(.6);
+
+        opacity: .8;
+
+    }
+
+    100% {
+
+        transform: scale(1.45);
+
+        opacity: 0;
+
+    }
+
+}
+
+.feature-footer {
+
+    margin-top: auto;
+
+    padding-top: 25px;
+
+    color: #7898c9;
+
+    font-size: 11px;
+
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+
+}
+
+
+/* ============================================================
+   PRIVACY
+   ============================================================ */
+
+.privacy-section {
+
+    padding-block: 150px;
+
+}
+
+.privacy-layout {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 95px;
+
+    align-items: center;
+
+}
+
+.privacy-copy .section-label::before {
+
+    display: none;
+
+}
+
+.privacy-copy .section-title {
+
+    font-size: clamp(42px,5vw,69px);
+
+}
+
+.privacy-copy p {
+
+    color: #a3b4d3;
+
+    font-size: 18px;
+
+    margin-top: 25px;
+
+}
+
+.privacy-list {
+
+    list-style: none;
+
+    display: grid;
+
+    gap: 20px;
+
+    margin-top: 34px;
+
+}
+
+.privacy-list li {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    color: #c9daf5;
+
+    font-size: 15px;
+
+}
+
+.check {
+
+    width: 24px;
+
+    height: 24px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(124,196,255,.2);
+
+    color: #87d9ff;
+
+    background: rgba(74,155,255,.07);
+
+}
+
+.privacy-copy .privacy-note {
+
+    color: #748cb2;
+
+    font-size: 13px;
+
+    margin-top: 27px;
+
+}
+
+.privacy-art {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    display: grid;
+
+    place-items: center;
+
+    isolation: isolate;
+
+}
+
+.privacy-art::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(42,133,255,.2),
+            rgba(39,103,255,.07) 40%,
+            transparent 70%
+        );
+
+    filter: blur(25px);
+
+}
+
+.security-ring {
+
+    position: absolute;
+
+    width: var(--size);
+
+    aspect-ratio: 1;
+
+    border: 1px solid rgba(132,190,255,.15);
+
+    border-radius: 50%;
+
+    animation: orbitSpin var(--speed)
+        linear infinite;
+
+}
+
+.security-ring::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+
+    height: 6px;
+
+    top: 50%;
+
+    left: -3px;
+
+    border-radius: 50%;
+
+    background: #b3eaff;
+
+    box-shadow:
+
+        0 0 10px #75d4ff,
+
+        0 0 22px #347cff;
+
+}
+
+.security-ring:nth-child(2) {
+
+    animation-direction: reverse;
+
+    border-style: dashed;
+
+    opacity: .65;
+
+}
+
+.security-ring:nth-child(3)::before {
+
+    width: 4px;
+
+    height: 4px;
+
+}
+
+@keyframes orbitSpin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+.security-core {
+
+    position: relative;
+
+    width: 38%;
+
+    aspect-ratio: 1;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: #d7eeff;
+
+    background:
+
+        radial-gradient(
+            ellipse at 30% 20%,
+            rgba(149,219,255,.23),
+            transparent 60%
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(100,162,255,.13),
+            rgba(15,60,149,.09)
+        );
+
+    border: 1px solid rgba(166,218,255,.28);
+
+    box-shadow:
+
+        inset 0 2px 3px rgba(218,243,255,.25),
+
+        inset -8px -10px 35px rgba(14,56,155,.25),
+
+        0 0 60px rgba(45,119,255,.19);
+
+}
+
+.security-core svg {
+
+    width: 43%;
+
+    height: 43%;
+
+    filter: drop-shadow(
+        0 0 16px rgba(121,211,255,.45)
+    );
+
+}
+
+
+/* ============================================================
+   ANDROID
+   ============================================================ */
+
+.android-panel {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 38px;
+
+    padding: clamp(42px,7vw,95px);
+
+    display: grid;
+
+    grid-template-columns: 1.1fr .9fr;
+
+    align-items: center;
+
+    gap: 55px;
+
+    min-height: 570px;
+
+    isolation: isolate;
+
+}
+
+.android-panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            ellipse at 80% 60%,
+            rgba(40,108,253,.17),
+            transparent 53%
+        );
+
+    z-index: -1;
+
+}
+
+.android-copy .section-label::before {
+
+    display: none;
+
+}
+
+.android-copy h2 {
+
+    font-size: clamp(41px,5vw,68px);
+
+}
+
+.android-copy p {
+
+    margin-top: 23px;
+
+    font-size: 17px;
+
+    color: var(--muted);
+
+    max-width: 470px;
+
+}
+
+.coming-soon {
+
+    margin-top: 30px;
+
+    padding: 13px 22px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border-radius: 50px;
+
+    background: rgba(86,144,255,.08);
+
+    border: 1px solid rgba(141,192,255,.19);
+
+    color: #acd4ff;
+
+    font-size: 13px;
+
+}
+
+.phone-stage {
+
+    display: grid;
+
+    place-items: center;
+
+    perspective: 1100px;
+
+    min-height: 390px;
+
+    position: relative;
+
+}
+
+.phone {
+
+    width: 220px;
+
+    height: 435px;
+
+    padding: 7px;
+
+    border-radius: 40px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #8ca5cd,
+            #273958 15%,
+            #111e37 48%,
+            #50678d 80%,
+            #17233d
+        );
+
+    transform: rotateY(-13deg) rotateZ(8deg);
+
+    box-shadow:
+
+        -20px 30px 60px rgba(0,0,0,.52),
+
+        0 0 85px rgba(47,118,255,.2),
+
+        inset 0 1px 2px rgba(255,255,255,.5);
+
+    animation: phoneFloat 9s ease-in-out infinite;
+
+}
+
+@keyframes phoneFloat {
+
+    0%,100% {
+
+        transform: rotateY(-13deg)
+            rotateZ(8deg)
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform: rotateY(-8deg)
+            rotateZ(6deg)
+            translateY(-12px);
+
+    }
+
+}
+
+.phone-screen {
+
+    width: 100%;
+
+    height: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 34px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 36%,
+            #112c69,
+            #050c20 55%,
+            #020611
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 42px 19px 20px;
+
+}
+
+.phone-screen::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 12px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 48px;
+
+    height: 12px;
+
+    border-radius: 20px;
+
+    background: #000;
+
+}
+
+.phone-brand {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    letter-spacing: -.7px;
+
+}
+
+.phone-orb {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    margin-top: 35px;
+
+    background:
+
+        radial-gradient(
+            circle at 29% 24%,
+            #e8f9ff,
+            #6fc1ff 10%,
+            #326ade 37%,
+            #102764 70%,
+            #061536
+        );
+
+    box-shadow:
+
+        inset 2px 2px 3px rgba(219,245,255,.6),
+
+        inset -3px -5px 9px rgba(75,151,255,.54),
+
+        0 0 40px rgba(54,124,255,.35);
+
+}
+
+.phone-song {
+
+    margin-top: 25px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+.phone-sub {
+
+    margin-top: 6px;
+
+    color: #8399c3;
+
+    font-size: 10px;
+
+}
+
+.phone-track {
+
+    width: 100%;
+
+    height: 3px;
+
+    margin-top: 22px;
+
+    border-radius: 3px;
+
+    background: rgba(185,211,255,.15);
+
+}
+
+.phone-track::before {
+
+    content: "";
+
+    display: block;
+
+    background: #a6dbff;
+
+    border-radius: 3px;
+
+    width: 43%;
+
+    height: 100%;
+
+}
+
+.phone-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    margin-top: 22px;
+
+    color: #9eb8df;
+
+}
+
+.phone-play {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #d8edff;
+
+    color: #08152c;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+.concept-note {
+
+    color: #6f87ad;
+
+    font-size: 11px;
+
+    margin-top: 28px;
+
+    text-align: center;
+
+}
+
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+
+.faq-container {
+
+    max-width: 860px;
+
+    margin: 60px auto 0;
+
+}
+
+.faq-container details {
+
+    border-bottom: 1px solid rgba(166,200,255,.14);
+
+}
+
+.faq-container summary {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 28px 0;
+
+    font-size: clamp(17px,1.5vw,21px);
+
+    color: #d6e3f9;
+
+    font-weight: 500;
+
+    letter-spacing: -.35px;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    transition: color .25s;
+
+}
+
+.faq-container summary:hover {
+
+    color: #84cbff;
+
+}
+
+.faq-container summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.faq-container summary::after {
+
+    content: "+";
+
+    width: 34px;
+
+    height: 34px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 24px;
+
+    font-weight: 300;
+
+    border-radius: 50%;
+
+    color: #9bcfff;
+
+    background: rgba(84,147,255,.065);
+
+    flex-shrink: 0;
+
+    transition: transform .4s var(--ease);
+
+}
+
+.faq-container details[open] summary::after {
+
+    transform: rotate(45deg);
+
+}
+
+.faq-container details p {
+
+    color: var(--muted);
+
+    font-size: 16px;
+
+    max-width: 740px;
+
+    padding: 0 25px 30px 0;
+
+}
+
+
+/* ============================================================
+   FINAL EXPERIENCE
+   ============================================================ */
+
+.final-section {
+
+    padding: 180px 25px 195px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    pointer-events: none;
+
+}
+
+.final-section > * {
+
+    pointer-events: auto;
+
+}
+
+.final-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(33,95,219,.24),
+            transparent 63%
+        );
+
+}
+
+.final-section::after {
+
+    content: "";
+
+    width: 150%;
+
+    height: 650px;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    top: 92%;
+
+    left: -25%;
+
+    z-index: -1;
+
+    border-top: 1px solid rgba(123,205,255,.55);
+
+    box-shadow:
+
+        0 -4px 22px rgba(66,157,255,.39),
+
+        0 -25px 100px rgba(45,108,255,.23);
+
+}
+
+.final-section h2 {
+
+    font-size: clamp(48px,7vw,102px);
+
+    letter-spacing: -.075em;
+
+    font-weight: 550;
+
+    line-height: 1.06;
+
+    margin-top: 25px;
+
+}
+
+.final-section p {
+
+    margin: 26px auto 35px;
+
+    color: var(--muted);
+
+    max-width: 550px;
+
+    font-size: 18px;
+
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+
+    padding: 15px 0 45px;
+
+}
+
+.footer-content {
+
+    border-top: 1px solid rgba(167,203,255,.13);
+
+    padding-top: 38px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 35px;
+
+}
+
+.footer-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 26px;
+
+}
+
+.footer-links a,
+.footer-links button {
+
+    font-size: 13px;
+
+    color: #8ca3ca;
+
+    background: transparent;
+
+    transition: color .25s;
+
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+
+    color: white;
+
+}
+
+.footer-copyright {
+
+    color: #6e85ab;
+
+    font-size: 12px;
+
+}
+
+.footer-bottom {
+
+    border-top: 1px solid rgba(167,203,255,.07);
+
+    padding-top: 23px;
+
+    margin-top: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #647da5;
+
+    font-size: 12px;
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media(max-width:1100px) {
+
+    .container {
+
+        width: calc(100% - 80px);
+
+    }
+
+    .nav-shell {
+
+        width: calc(100% - 48px);
+
+    }
+
+    .nav-shell.scrolled {
+
+        width: calc(100% - 48px);
+
+    }
+
+    .nav-links {
+
+        gap: 22px;
+
+    }
+
+    .hero h1 {
+
+        font-size: clamp(70px,9vw,105px);
+
+    }
+
+    .privacy-layout {
+
+        gap: 50px;
+
+    }
+
+    .feature-card {
+
+        padding: 30px;
+
+    }
+
+    .android-panel {
+
+        gap: 25px;
+
+    }
+
+}
+
+@media(max-width:900px) {
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+    .mobile-toggle {
+
+        display: flex;
+
+    }
+
+    .container {
+
+        width: calc(100% - 60px);
+
+    }
+
+    .hero {
+
+        min-height: max(860px,100svh);
+
+    }
+
+    .hero-copy {
+
+        padding-top: 190px;
+
+    }
+
+    .hero h1 {
+
+        font-size: clamp(62px,9.5vw,92px);
+
+    }
+
+    .section {
+
+        padding-block: 95px;
+
+    }
+
+    .feature-card.large,
+    .feature-card.medium {
+
+        grid-column: span 6;
+
+    }
+
+    .feature-card.small {
+
+        grid-column: span 6;
+
+    }
+
+    .feature-card.small:last-child {
+
+        grid-column: span 12;
+
+        min-height: 260px;
+
+    }
+
+    .privacy-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
+
+    .privacy-copy {
+
+        text-align: center;
+
+        max-width: 630px;
+
+        margin-inline: auto;
+
+    }
+
+    .privacy-copy .section-label::before {
+
+        display: block;
+
+    }
+
+    .privacy-list {
+
+        width: max-content;
+
+        max-width: 100%;
+
+        margin-inline: auto;
+
+        text-align: left;
+
+    }
+
+    .privacy-art {
+
+        width: min(100%,500px);
+
+        margin-inline: auto;
+
+        grid-row: 2;
+
+    }
+
+    .android-panel {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        padding: 65px 38px;
+
+    }
+
+    .android-copy .section-label::before {
+
+        display: block;
+
+    }
+
+    .android-copy p {
+
+        margin-inline: auto;
+
+    }
+
+    .phone-stage {
+
+        margin-top: 40px;
+
+    }
+
+    .experience-stage {
+
+        min-height: 545px;
+
+    }
+
+    #experienceCanvas {
+
+        height: 350px;
+
+    }
+
+    .footer-content {
+
+        justify-content: center;
+
+    }
+
+}
+
+@media(max-width:620px) {
+
+    .container {
+
+        width: calc(100% - 38px);
+
+    }
+
+    .nav-shell,
+    .nav-shell.scrolled {
+
+        width: calc(100% - 26px);
+
+        top: 13px;
+
+    }
+
+    .navigation {
+
+        gap: 10px;
+
+        min-height: 63px;
+
+        padding: 10px 11px 10px 14px;
+
+        border-radius: 20px;
+
+    }
+
+    .brand {
+
+        gap: 9px;
+
+    }
+
+    .brand-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+        border-radius: 13px;
+
+    }
+
+    .brand-icon svg {
+
+        width: 25px;
+
+        height: 25px;
+
+    }
+
+    .brand-name {
+
+        font-size: 23px;
+
+    }
+
+    .brand-full {
+
+        display: none;
+
+    }
+
+    .nav-button {
+
+        padding: 13px 14px;
+
+        font-size: 12px;
+
+        gap: 7px;
+
+        border-radius: 13px;
+
+    }
+
+    .nav-actions {
+
+        gap: 7px;
+
+    }
+
+    .mobile-toggle {
+
+        width: 39px;
+
+        height: 39px;
+
+    }
+
+    .hero {
+
+        min-height: max(800px,100svh);
+
+    }
+
+    .hero-copy {
+
+        width: calc(100% - 24px);
+
+        padding-top: 165px;
+
+    }
+
+    .hero-badge {
+
+        padding: 10px 15px;
+
+        font-size: 10px;
+
+    }
+
+    .hero h1 {
+
+        margin-top: 27px;
+
+        font-size: clamp(43px,11.1vw,69px);
+
+        letter-spacing: -.075em;
+
+        line-height: 1.035;
+
+    }
+
+    .hero-description {
+
+        font-size: 16px;
+
+        padding-inline: 10px;
+
+        margin-top: 17px;
+
+        max-width: 420px;
+
+    }
+
+    .hero-actions {
+
+        gap: 10px;
+
+        margin-top: 30px;
+
+    }
+
+    .button-primary,
+    .button-secondary {
+
+        min-height: 54px;
+
+        font-size: 14px;
+
+        border-radius: 16px;
+
+        padding-inline: 20px;
+
+        gap: 12px;
+
+    }
+
+    .hero-note {
+
+        font-size: 11px;
+
+        gap: 8px;
+
+    }
+
+    .horizon {
+
+        height: 49%;
+
+    }
+
+    .planet {
+
+        width: 165%;
+
+        min-width: 780px;
+
+        height: 530px;
+
+        top: 58%;
+
+    }
+
+    #heroWave {
+
+        height: 27%;
+
+        bottom: 7%;
+
+    }
+
+    .scroll-cue {
+
+        bottom: 26px;
+
+        font-size: 8px;
+
+    }
+
+    .scroll-line {
+
+        height: 32px;
+
+    }
+
+    .section {
+
+        padding-block: 72px;
+
+    }
+
+    .section-label {
+
+        font-size: 10px;
+
+        gap: 9px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .section-title {
+
+        font-size: clamp(36px,9.5vw,52px);
+
+    }
+
+    .section-description {
+
+        font-size: 16px;
+
+    }
+
+    .introduction {
+
+        padding-top: 65px;
+
+        padding-bottom: 50px;
+
+    }
+
+    .intro-title {
+
+        font-size: clamp(31px,7.5vw,44px);
+
+    }
+
+    .intro-description {
+
+        font-size: 16px;
+
+    }
+
+    .experience-stage {
+
+        margin-top: 42px;
+
+        padding: 21px 14px;
+
+        border-radius: 26px;
+
+        min-height: 390px;
+
+    }
+
+    .experience-top {
+
+        padding-inline: 5px;
+
+    }
+
+    .experience-status {
+
+        font-size: 9px;
+
+        letter-spacing: 1.35px;
+
+    }
+
+    .experience-number {
+
+        font-size: 10px;
+
+    }
+
+    #experienceCanvas {
+
+        height: 250px;
+
+    }
+
+    .experience-bottom {
+
+        gap: 16px;
+
+    }
+
+    .mode-selector {
+
+        padding: 5px;
+
+        gap: 3px;
+
+    }
+
+    .mode-button {
+
+        min-width: 0;
+
+        padding: 12px 15px;
+
+        font-size: 12px;
+
+    }
+
+    .preview-note {
+
+        font-size: 11px;
+
+    }
+
+    .preview-description {
+
+        font-size: 15px;
+
+        margin-top: 25px;
+
+    }
+
+    .feature-heading {
+
+        margin-bottom: 42px;
+
+    }
+
+    .feature-grid {
+
+        gap: 15px;
+
+    }
+
+    .feature-card.large,
+    .feature-card.medium,
+    .feature-card.small,
+    .feature-card.small:last-child {
+
+        grid-column: span 12;
+
+        padding: 28px;
+
+        border-radius: 25px;
+
+        min-height: 260px;
+
+    }
+
+    .feature-card h3 {
+
+        font-size: 24px;
+
+        margin-top: 24px;
+
+    }
+
+    .feature-card p {
+
+        font-size: 15px;
+
+    }
+
+    .equalizer-art {
+
+        gap: 10px;
+
+        height: 100px;
+
+    }
+
+    .headphone-art {
+
+        width: 125px;
+
+        height: 125px;
+
+    }
+
+    .privacy-copy .section-title {
+
+        font-size: 42px;
+
+    }
+
+    .privacy-copy p {
+
+        font-size: 16px;
+
+    }
+
+    .privacy-list li {
+
+        font-size: 14px;
+
+    }
+
+    .privacy-art {
+
+        width: 100%;
+
+    }
+
+    .android-panel {
+
+        padding: 46px 23px;
+
+        border-radius: 28px;
+
+    }
+
+    .android-copy h2 {
+
+        font-size: 42px;
+
+    }
+
+    .android-copy p {
+
+        font-size: 16px;
+
+    }
+
+    .phone-stage {
+
+        transform: scale(.9);
+
+        margin-top: 12px;
+
+    }
+
+    .faq-container {
+
+        margin-top: 40px;
+
+    }
+
+    .faq-container summary {
+
+        padding: 22px 0;
+
+        font-size: 16px;
+
+        gap: 14px;
+
+    }
+
+    .faq-container details p {
+
+        font-size: 15px;
+
+    }
+
+    .final-section {
+
+        padding: 120px 18px 145px;
+
+    }
+
+    .final-section h2 {
+
+        font-size: clamp(43px,10.5vw,63px);
+
+    }
+
+    .final-section p {
+
+        font-size: 16px;
+
+    }
+
+    .footer-content {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 26px;
+
+    }
+
+    .footer-links {
+
+        gap: 21px;
+
+        justify-content: center;
+
+    }
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 12px;
+
+    }
+
+}
+
+@media(max-width:370px) {
+
+    .brand-icon {
+
+        width: 34px;
+
+        height: 34px;
+
+    }
+
+    .brand-name {
+
+        font-size: 21px;
+
+    }
+
+    .nav-button {
+
+        padding: 12px;
+
+        font-size: 11px;
+
+    }
+
+    .mobile-toggle {
+
+        width: 36px;
+
+        height: 36px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 39px;
+
+    }
+
+    .hero-actions {
+
+        gap: 9px;
+
+    }
+
+    .button-primary,
+    .button-secondary {
+
+        font-size: 13px;
+
+        padding-inline: 15px;
+
+    }
+
+    .mode-button {
+
+        padding-inline: 10px;
+
+        font-size: 11px;
+
+    }
+
+    .phone-stage {
+
+        transform: scale(.8);
+
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .js .reveal {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+body.motion-paused *,
+body.motion-paused *::before,
+body.motion-paused *::after {
+
+    animation-play-state: paused !important;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================================
+     SVG SYMBOLS
+     ========================================================== -->
+
+<svg
+xmlns="http://www.w3.org/2000/svg"
+style="position:absolute;width:0;height:0;overflow:hidden"
+aria-hidden="true">
+
+<symbol id="logo" viewBox="0 0 32 32">
+
+    <path
+        d="M4 14V18 M10 9V23 M16 4V28 M22 9V23 M28 14V18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.7"
+        stroke-linecap="round"/>
+
+</symbol>
+
+<symbol id="arrow" viewBox="0 0 24 24">
+
+    <path
+        d="M5 12H19M13 6L19 12L13 18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+</symbol>
+
+<symbol id="external" viewBox="0 0 24 24">
+
+    <path
+        d="M7 17L17 7M7 7H17V17"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+</symbol>
+
+<symbol id="check" viewBox="0 0 24 24">
+
+    <path
+        d="M5 12L10 17L19 7"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+</symbol>
+
+</svg>
+
+
+<!-- ==========================================================
+     BACKGROUND
+     ========================================================== -->
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+
+<!-- ==========================================================
+     NAVIGATION
+     ========================================================== -->
+
+<header class="nav-shell" id="navShell">
+
+    <div class="navigation">
+
+        <a href="#home" class="brand" aria-label="PeRit home">
+
+            <span class="brand-icon">
+
+                <svg aria-hidden="true">
+
+                    <use href="#logo"></use>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <span class="brand-name">PeRit</span>
+
+                <span class="brand-full">
+
+                    PERFECT RITARDANDO
+
+                </span>
+
+            </span>
+
+        </a>
+
+
+        <nav class="nav-links" aria-label="Main navigation">
+
+            <a href="#experience">Experience</a>
+
+            <a href="#features">Features</a>
+
+            <a href="#privacy">Privacy</a>
+
+            <a href="#android">Android</a>
+
+            <a href="#faq">FAQ</a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a href="./studio/index.html" class="nav-button">
+
+                Open Studio
+
+                <svg width="16" height="16" aria-hidden="true">
+
+                    <use href="#external"></use>
+
+                </svg>
+
+            </a>
+
+            <button
+                type="button"
+                class="mobile-toggle"
+                id="mobileToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="mobileMenu">
+
+                <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round">
+
+                    <path d="M4 7H20M4 12H20M4 17H20"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <nav
+        class="mobile-menu glass"
+        id="mobileMenu"
+        aria-label="Mobile navigation"
+        hidden>
+
+        <a href="#experience">Experience</a>
+
+        <a href="#features">Features</a>
+
+        <a href="#privacy">Privacy</a>
+
+        <a href="#android">Android</a>
+
+        <a href="#faq">Frequently asked questions</a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+
+<!-- ==========================================================
+     HERO
+     ========================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-copy">
+
+        <div class="hero-badge">
+
+            <span class="light-dot"></span>
+
+            Your personal audio studio
+
+        </div>
+
+        <h1>
+
+            <span class="first">Hear the details.</span>
+
+            <br>
+
+            <span class="second">Feel the music.</span>
+
+        </h1>
+
+        <p class="hero-description">
+
+            Rediscover the songs you love with
+            real-time audio enhancement, immersive
+            visuals and sound shaped around you.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+            <a href="./studio/index.html" class="button-primary">
+
+                Launch Studio
+
+                <svg width="21" height="21" aria-hidden="true">
+
+                    <use href="#arrow"></use>
+
+                </svg>
+
+            </a>
+
+            <a href="#experience" class="button-secondary">
+
+                Explore PeRit
+
+                <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                    aria-hidden="true">
+
+                    <path d="M12 5V19M6 13L12 19L18 13"/>
+
+                </svg>
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-note">
+
+            <span>Free to use</span>
+
+            <span class="separator"></span>
+
+            <span>No sign-up</span>
+
+            <span class="separator"></span>
+
+            <span>Local processing</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="horizon" aria-hidden="true">
+
+        <div class="horizon-atmosphere"></div>
+
+        <div class="planet"></div>
+
+        <div class="horizon-flare"></div>
+
+        <div class="horizon-sun"></div>
+
+    </div>
+
+
+    <canvas id="heroWave" aria-hidden="true"></canvas>
+
+    <div class="hero-fade"></div>
+
+
+    <a href="#introduction" class="scroll-cue">
+
+        <span>Discover</span>
+
+        <span class="scroll-line"></span>
+
+    </a>
+
+</section>
+
+
+<!-- ==========================================================
+     INTRODUCTION
+     ========================================================== -->
+
+<section class="introduction container center" id="introduction">
+
+    <h2 class="intro-title reveal">
+
+        Music is more than sound.
+
+        <strong>It's a memory, a feeling,</strong>
+
+        an entire
+
+        <em>universe of its own.</em>
+
+    </h2>
+
+    <p class="intro-description reveal delay-1">
+
+        PeRit brings together audio personalization
+        and immersive visualization in one elegant
+        listening experience, right inside your browser.
+
+    </p>
+
+</section>
+
+
+<!-- ==========================================================
+     EXPERIENCE
+     ========================================================== -->
+
+<section class="section experience container" id="experience">
+
+    <div class="center reveal">
+
+        <span class="section-label">
+
+            The experience
+
+        </span>
+
+        <h2 class="section-title">
+
+            Sound you can
+
+            <span class="gradient-text">see.</span>
+
+        </h2>
+
+        <p class="section-description">
+
+            Four different ways to watch your music move.
+            Explore flowing waves, rhythmic bars,
+            luminous circles and liquid motion.
+
+        </p>
+
+    </div>
+
+
+    <div class="experience-stage reveal delay-1">
+
+        <div class="experience-top">
+
+            <div class="experience-status">
+
+                <span class="light-dot"></span>
+
+                VISUAL PREVIEW
+
+            </div>
+
+            <span
+                class="experience-number"
+                id="modeNumber">
+
+                02 / 04
+
+            </span>
+
+        </div>
+
+
+        <canvas
+            id="experienceCanvas"
+            aria-label="Animated illustration of PeRit visualization styles">
+        </canvas>
+
+
+        <div class="experience-bottom">
+
+            <div
+                class="mode-selector"
+                role="group"
+                aria-label="Choose a visualizer preview">
+
+                <button
+                    type="button"
+                    class="mode-button"
+                    data-mode="0"
+                    aria-pressed="false">
+
+                    Bars
+
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-button"
+                    data-mode="1"
+                    aria-pressed="true">
+
+                    Wave
+
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-button"
+                    data-mode="2"
+                    aria-pressed="false">
+
+                    Circle
+
+                </button>
+
+                <button
+                    type="button"
+                    class="mode-button"
+                    data-mode="3"
+                    aria-pressed="false">
+
+                    Liquid
+
+                </button>
+
+            </div>
+
+            <p class="preview-note">
+
+                Interactive illustration · No audio playing
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <p
+        class="preview-description reveal"
+        id="modeDescription"
+        aria-live="polite">
+
+        A delicate ribbon of light flowing through every
+        rise and fall of the music.
+
+    </p>
+
+</section>
+
+
+<!-- ==========================================================
+     FEATURES
+     ========================================================== -->
+
+<section class="section features" id="features">
+
+    <div class="container">
+
+        <div class="feature-heading center reveal">
+
+            <span class="section-label">
+
+                Inside PeRit
+
+            </span>
+
+            <h2 class="section-title">
+
+                Your sound.
+
+                <span class="gradient-text">Your way.</span>
+
+            </h2>
+
+            <p class="section-description">
+
+                From the smallest adjustment to a completely
+                different listening atmosphere, take control
+                of how your music feels.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+
+            <article class="feature-card glass large reveal">
+
+                <div class="feature-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round">
+
+                        <path d="M5 3V10M5 16V21M12 3V6M12 12V21M19 3V13M19 19V21"/>
+
+                        <circle cx="5" cy="13" r="3"/>
+
+                        <circle cx="12" cy="9" r="3"/>
+
+                        <circle cx="19" cy="16" r="3"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Shape every frequency.</h3>
+
+                <p>
+
+                    Personalize bass, mids and highs.
+                    Switch between listening presets
+                    or create a balance that feels right
+                    for your favorite tracks.
+
+                </p>
+
+                <div
+                    class="equalizer-art"
+                    id="equalizerArt"
+                    aria-hidden="true">
+                </div>
+
+            </article>
+
+
+            <article class="feature-card glass medium reveal delay-1">
+
+                <div class="feature-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round">
+
+                        <path d="M3 14V11A9 9 0 0 1 21 11V14"/>
+
+                        <rect x="3" y="12" width="5" height="8" rx="2"/>
+
+                        <rect x="16" y="12" width="5" height="8" rx="2"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Made for your ears.</h3>
+
+                <p>
+
+                    Explore earphone tuning, clarity enhancement
+                    and bass adjustments designed for a more
+                    personal listening experience.
+
+                </p>
+
+                <div class="headphone-art" aria-hidden="true">
+
+                    <svg
+                        viewBox="0 0 100 100"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round">
+
+                        <path d="M17 56V46A33 33 0 0 1 83 46V56"/>
+
+                        <rect x="14" y="48" width="20" height="36" rx="9"/>
+
+                        <rect x="66" y="48" width="20" height="36" rx="9"/>
+
+                        <path d="M24 50V42A26 26 0 0 1 76 42V50"
+                              opacity=".4"/>
+
+                    </svg>
+
+                </div>
+
+            </article>
+
+
+            <article class="feature-card glass small reveal">
+
+                <div class="feature-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="M2 12H5L8 5L12 19L16 8L19 12H22"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Beyond the equalizer.</h3>
+
+                <p>
+
+                    Experiment with reverb, stereo width,
+                    compression and spatial enhancement
+                    while your music plays.
+
+                </p>
+
+                <div class="feature-footer">
+
+                    Real-time processing
+
+                </div>
+
+            </article>
+
+
+            <article class="feature-card glass small reveal delay-1">
+
+                <div class="feature-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round">
+
+                        <rect x="3" y="4" width="18" height="16" rx="3"/>
+
+                        <rect x="11" y="11" width="8" height="7" rx="1.5"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Always within reach.</h3>
+
+                <p>
+
+                    Keep your music nearby with a floating
+                    mini player on supported desktop browsers,
+                    even while you work.
+
+                </p>
+
+                <div class="feature-footer">
+
+                    Picture-in-picture
+
+                </div>
+
+            </article>
+
+
+            <article class="feature-card glass small reveal delay-2">
+
+                <div class="feature-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="M12 3V16M7 11L12 16L17 11M4 16V20H20V16"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Take your sound home.</h3>
+
+                <p>
+
+                    Export your personalized audio as a
+                    separate WAV file while keeping the
+                    original music file untouched.
+
+                </p>
+
+                <div class="feature-footer">
+
+                    WAV export
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     PRIVACY
+     ========================================================== -->
+
+<section class="privacy-section section container" id="privacy">
+
+    <div class="privacy-layout">
+
+        <div class="privacy-art reveal" aria-hidden="true">
+
+            <div
+                class="security-ring"
+                style="--size:94%;--speed:65s">
+            </div>
+
+            <div
+                class="security-ring"
+                style="--size:76%;--speed:48s">
+            </div>
+
+            <div
+                class="security-ring"
+                style="--size:57%;--speed:34s">
+            </div>
+
+            <div class="security-core">
+
+                <svg
+                    viewBox="0 0 100 100"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M50 8L82 20V46C82 67 70 81 50 92C30 81 18 67 18 46V20Z"/>
+
+                    <path d="M34 49L45 60L67 37"/>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+
+        <div class="privacy-copy reveal delay-1">
+
+            <span class="section-label">
+
+                Privacy by design
+
+            </span>
+
+            <h2 class="section-title">
+
+                Your music.
+
+                <br>
+
+                <span class="gradient-text">
+
+                    Still yours.
+
+                </span>
+
+            </h2>
+
+            <p>
+
+                Your favorite songs are personal.
+                PeRit processes your selected music
+                directly inside your browser instead
+                of uploading it for enhancement.
+
+            </p>
+
+            <ul class="privacy-list">
+
+                <li>
+
+                    <span class="check">
+
+                        <svg width="15" height="15">
+
+                            <use href="#check"></use>
+
+                        </svg>
+
+                    </span>
+
+                    Local audio processing
+
+                </li>
+
+                <li>
+
+                    <span class="check">
+
+                        <svg width="15" height="15">
+
+                            <use href="#check"></use>
+
+                        </svg>
+
+                    </span>
+
+                    No account required
+
+                </li>
+
+                <li>
+
+                    <span class="check">
+
+                        <svg width="15" height="15">
+
+                            <use href="#check"></use>
+
+                        </svg>
+
+                    </span>
+
+                    Original music files remain unchanged
+
+                </li>
+
+                <li>
+
+                    <span class="check">
+
+                        <svg width="15" height="15">
+
+                            <use href="#check"></use>
+
+                        </svg>
+
+                    </span>
+
+                    Preferences stored on your device
+
+                </li>
+
+            </ul>
+
+            <p class="privacy-note">
+
+                The studio may load external visualization
+                libraries. Selected music is processed locally
+                rather than sent to an audio-processing server.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     ANDROID
+     ========================================================== -->
+
+<section class="section container" id="android">
+
+    <div class="android-panel glass reveal">
+
+        <div class="android-copy">
+
+            <span class="section-label">
+
+                Beyond the browser
+
+            </span>
+
+            <h2 class="section-title">
+
+                PeRit.
+
+                <br>
+
+                <span class="gradient-text">
+
+                    In your pocket.
+
+                </span>
+
+            </h2>
+
+            <p>
+
+                A dedicated Android edition is planned
+                to bring the PeRit listening experience
+                closer to you, wherever your music takes you.
+
+            </p>
+
+            <p>
+
+                Until then, enjoy the web studio on
+                your phone, tablet or desktop.
+
+            </p>
+
+            <span class="coming-soon">
+
+                <span class="light-dot"></span>
+
+                Android · Coming soon
+
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <div class="phone-stage" aria-hidden="true">
+
+                <div class="phone">
+
+                    <div class="phone-screen">
+
+                        <div class="phone-brand">
+
+                            PeRit
+
+                        </div>
+
+                        <div class="phone-orb"></div>
+
+                        <div class="phone-song">
+
+                            Blue Horizon
+
+                        </div>
+
+                        <div class="phone-sub">
+
+                            Your music
+
+                        </div>
+
+                        <div class="phone-track"></div>
+
+                        <div class="phone-controls">
+
+                            <svg
+                                width="17"
+                                height="17"
+                                viewBox="0 0 24 24"
+                                fill="currentColor">
+
+                                <path d="M6 5H8V19H6ZM19 5L9 12L19 19Z"/>
+
+                            </svg>
+
+                            <span class="phone-play">
+
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor">
+
+                                    <path d="M8 5V19L19 12Z"/>
+
+                                </svg>
+
+                            </span>
+
+                            <svg
+                                width="17"
+                                height="17"
+                                viewBox="0 0 24 24"
+                                fill="currentColor">
+
+                                <path d="M16 5H18V19H16ZM5 5L15 12L5 19Z"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="concept-note">
+
+                Illustrative design concept
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     FREQUENTLY ASKED QUESTIONS
+     ========================================================== -->
+
+<section class="section container" id="faq">
+
+    <div class="center reveal">
+
+        <span class="section-label">
+
+            Good to know
+
+        </span>
+
+        <h2 class="section-title">
+
+            A few
+
+            <span class="gradient-text">
+
+                questions.
+
+            </span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="faq-container reveal delay-1">
+
+        <details>
+
+            <summary>
+
+                What is PeRit?
+
+            </summary>
+
+            <p>
+
+                PeRit stands for Perfect Ritardando.
+                It is a browser-based audio studio that
+                combines music playback, real-time audio
+                enhancement, visualizations and personalized
+                sound controls.
+
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+
+                Is PeRit free to use?
+
+            </summary>
+
+            <p>
+
+                Yes. The web studio is free to use
+                without creating an account or purchasing
+                a subscription.
+
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+
+                Do I need to install anything?
+
+            </summary>
+
+            <p>
+
+                No installation is necessary to use the web
+                studio. Open it in a compatible modern browser
+                and choose your music. Supported browsers may
+                also let you install the studio as a web app.
+
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+
+                Which audio formats are supported?
+
+            </summary>
+
+            <p>
+
+                Common formats such as MP3 and WAV are
+                supported by many browsers. Additional formats
+                depend on the audio-decoding capabilities
+                of your browser and operating system.
+
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+
+                Does PeRit upload my songs?
+
+            </summary>
+
+            <p>
+
+                No. The studio processes your selected music
+                locally in your browser. Audio enhancement and
+                WAV rendering do not require uploading the
+                selected music to a processing server.
+
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+
+                Can I use Bluetooth headphones?
+
+            </summary>
+
+            <p>
+
+                Yes. PeRit uses the available audio output
+                on your device. Bluetooth quality and latency
+                depend on your headphones, device and connection.
+
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+
+                Will PeRit permanently change my songs?
+
+            </summary>
+
+            <p>
+
+                No. Processing is applied during playback.
+                WAV export creates a separate processed audio
+                file and does not overwrite your original song.
+                Enhancement can change perceived sound quality,
+                but it cannot recover information lost during
+                lossy compression.
+
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+
+                Why is the floating mini player unavailable?
+
+            </summary>
+
+            <p>
+
+                The custom floating player uses Document
+                Picture-in-Picture. This feature depends on
+                browser support, device capabilities and
+                permissions. A supported desktop browser may
+                require you to open the mini player manually.
+
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     FINAL CALL TO ACTION
+     ========================================================== -->
+
+<section class="final-section center">
+
+    <div class="reveal">
+
+        <span class="section-label">
+
+            Your universe awaits
+
+        </span>
+
+        <h2>
+
+            Press play.
+
+            <br>
+
+            <span class="gradient-text">
+
+                Feel it again.
+
+            </span>
+
+        </h2>
+
+        <p>
+
+            Bring a song you love.
+            Start at a comfortable volume.
+            Make every note your own.
+
+        </p>
+
+            <a href="./studio/index.html" class="button-primary">
+
+            Launch PeRit
+
+            <svg width="21" height="21" aria-hidden="true">
+
+                <use href="#arrow"></use>
+
+            </svg>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- ==========================================================
+     FOOTER
+     ========================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <a href="#home" class="brand">
+
+                <span class="brand-icon">
+
+                    <svg aria-hidden="true">
+
+                        <use href="#logo"></use>
+
+                    </svg>
+
+                </span>
+
+                <span class="brand-copy">
+
+                    <span class="brand-name">
+
+                        PeRit
+
+                    </span>
+
+                    <span class="brand-full">
+
+                        PERFECT RITARDANDO
+
+                    </span>
+
+                </span>
+
+            </a>
+
+
+            <nav class="footer-links" aria-label="Footer navigation">
+
+                <a href="#experience">Experience</a>
+
+                <a href="#features">Features</a>
+
+                <a href="#privacy">Privacy</a>
+
+                <a href="#android">Android</a>
+
+                <a href="./studio/index.html">Studio</a>
+
+                <button type="button" id="motionToggle">
+
+                    Pause motion
+
+                </button>
+
+            </nav>
+
+
+            <span class="footer-copyright">
+
+                © <span id="currentYear"></span> PeRit
+
+            </span>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+
+                Hear the details. Feel the music.
+
+            </span>
+
+            <span>
+
+                Designed for the love of music.
+
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ==========================================================
+     SCRIPT
+     ========================================================== -->
+
+<script>
+
+(function () {
+
+    "use strict";
+
+
+    // ========================================================
+    // BASIC SETUP
+    // ========================================================
+
+    const $ = id => document.getElementById(id);
+
+    const TAU = Math.PI * 2;
+
+    const random = (min,max) =>
+        min + Math.random() * (max-min);
+
+    const clamp = (value,min,max) =>
+        Math.max(min,Math.min(max,value));
+
+
+    $("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // ========================================================
+    // NAVIGATION
+    // ========================================================
+
+    const nav = $("navShell");
+
+    const menu = $("mobileMenu");
+
+    const menuButton = $("mobileToggle");
+
+
+    function updateNavigation() {
+
+        nav.classList.toggle(
+
+            "scrolled",
+
+            window.scrollY > 50
+
+        );
+
+    }
+
+
+    function closeMenu() {
+
+        menu.hidden = true;
+
+        menuButton.setAttribute(
+
+            "aria-expanded",
+
+            "false"
+
+        );
+
+    }
+
+
+    menuButton.addEventListener("click",()=>{
+
+        menu.hidden = !menu.hidden;
+
+        menuButton.setAttribute(
+
+            "aria-expanded",
+
+            String(!menu.hidden)
+
+        );
+
+    });
+
+
+    menu.querySelectorAll("a").forEach(link=>{
+
+        link.addEventListener("click",closeMenu);
+
+    });
+
+
+    document.addEventListener("click",event=>{
+
+        if (!nav.contains(event.target)) {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    document.addEventListener("keydown",event=>{
+
+        if (event.key==="Escape" && !menu.hidden) {
+
+            closeMenu();
+
+            menuButton.focus();
+
+        }
+
+    });
+
+
+    window.addEventListener(
+
+        "scroll",
+
+        updateNavigation,
+
+        {passive:true}
+
+    );
+
+
+    updateNavigation();
+
+
+    // ========================================================
+    // SCROLL REVEAL
+    // ========================================================
+
+    if ("IntersectionObserver" in window) {
+
+        document.documentElement.classList.add("js");
+
+        const revealObserver =
+            new IntersectionObserver(entries=>{
+
+                entries.forEach(entry=>{
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        revealObserver.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },{
+
+                threshold: .08,
+
+                rootMargin: "0px 0px -35px 0px"
+
+            });
+
+
+        document.querySelectorAll(".reveal").forEach(el=>{
+
+            revealObserver.observe(el);
+
+        });
+
+    }
+
+
+    // ========================================================
+    // FEATURE CARD LIGHT REFLECTION
+    // ========================================================
+
+    document.querySelectorAll(".feature-card").forEach(card=>{
+
+        card.addEventListener("pointermove",event=>{
+
+            if (event.pointerType==="touch") return;
+
+            const rect = card.getBoundingClientRect();
+
+            card.style.setProperty(
+
+                "--mx",
+
+                `${event.clientX-rect.left}px`
+
+            );
+
+            card.style.setProperty(
+
+                "--my",
+
+                `${event.clientY-rect.top}px`
+
+            );
+
+        },{passive:true});
+
+    });
+
+
+    // ========================================================
+    // EQUALIZER ILLUSTRATION
+    // ========================================================
+
+    const equalizer = $("equalizerArt");
+
+    const values = [
+
+        24,41,58,77,48,65,94,73,51,39,
+
+        56,85,100,79,65,49,71,57,38,24
+
+    ];
+
+
+    values.forEach((height,index)=>{
+
+        const bar = document.createElement("span");
+
+        bar.style.setProperty(
+
+            "--height",
+
+            height+"%"
+
+        );
+
+        bar.style.setProperty(
+
+            "--duration",
+
+            random(2.2,4.2)+"s"
+
+        );
+
+        bar.style.setProperty(
+
+            "--delay",
+
+            -index*.24+"s"
+
+        );
+
+        equalizer.appendChild(bar);
+
+    });
+
+
+    // ========================================================
+    // CANVAS INITIALIZATION
+    // ========================================================
+
+    const starCanvas = $("starfield");
+
+    const heroCanvas = $("heroWave");
+
+    const experienceCanvas = $("experienceCanvas");
+
+
+    const starCtx = starCanvas.getContext("2d");
+
+    const heroCtx = heroCanvas.getContext("2d");
+
+    const expCtx = experienceCanvas.getContext("2d");
+
+
+    if (!starCtx || !heroCtx || !expCtx) {
+
+        return;
+
+    }
+
+
+    const motionQuery = window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+    );
+
+
+    const lowPower =
+
+        (navigator.hardwareConcurrency || 8)<=4 ||
+
+        (navigator.deviceMemory || 8)<=4;
+
+
+    let motionPaused = motionQuery.matches;
+
+    let currentMode = 1;
+
+    let stars = [];
+
+    let time = 0;
+
+    let lastFrame = 0;
+
+    let animationId = null;
+
+    let resizeId = null;
+
+    let heroVisible = true;
+
+    let experienceVisible = true;
+
+    let pointerX = 0;
+
+    let pointerY = 0;
+
+    let targetX = 0;
+
+    let targetY = 0;
+
+
+    let skySize;
+
+    let heroSize;
+
+    let expSize;
+
+
+    // ========================================================
+    // CANVAS SCALING
+    // ========================================================
+
+    function prepareCanvas(canvas,ctx) {
+
+        const width = Math.max(
+
+            1,
+
+            canvas.clientWidth
+
+        );
+
+        const height = Math.max(
+
+            1,
+
+            canvas.clientHeight
+
+        );
+
+        const maximum = lowPower
+
+            ? 1
+
+            : window.innerWidth < 700
+
+                ? 1.25
+
+                : 1.5;
+
+
+        const ratio = Math.min(
+
+            window.devicePixelRatio || 1,
+
+            maximum
+
+        );
+
+
+        canvas.width = Math.round(width*ratio);
+
+        canvas.height = Math.round(height*ratio);
+
+
+        ctx.setTransform(
+
+            ratio,0,
+
+            0,ratio,
+
+            0,0
+
+        );
+
+
+        return {
+
+            width,
+
+            height,
+
+            ratio
+
+        };
+
+    }
+
+
+    // ========================================================
+    // GLOW TEXTURES
+    // ========================================================
+
+    function createGlow(red,green,blue) {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = 96;
+
+        canvas.height = 96;
+
+
+        const ctx = canvas.getContext("2d");
+
+
+        const gradient = ctx.createRadialGradient(
+
+            48,48,0,
+
+            48,48,48
+
+        );
+
+
+        const rgb = `${red},${green},${blue}`;
+
+
+        gradient.addColorStop(
+
+            0,
+
+            "rgba(255,255,255,1)"
+
+        );
+
+        gradient.addColorStop(
+
+            .075,
+
+            "rgba(245,253,255,1)"
+
+        );
+
+        gradient.addColorStop(
+
+            .13,
+
+            `rgba(${rgb},.93)`
+
+        );
+
+        gradient.addColorStop(
+
+            .23,
+
+            `rgba(${rgb},.5)`
+
+        );
+
+        gradient.addColorStop(
+
+            .38,
+
+            `rgba(${rgb},.24)`
+
+        );
+
+        gradient.addColorStop(
+
+            .57,
+
+            `rgba(${rgb},.09)`
+
+        );
+
+        gradient.addColorStop(
+
+            .8,
+
+            `rgba(${rgb},.024)`
+
+        );
+
+        gradient.addColorStop(
+
+            1,
+
+            `rgba(${rgb},0)`
+
+        );
+
+
+        ctx.fillStyle = gradient;
+
+        ctx.fillRect(0,0,96,96);
+
+
+        return canvas;
+
+    }
+
+
+    const glowTextures = [
+
+        createGlow(137,198,255),
+
+        createGlow(166,228,255),
+
+        createGlow(197,215,255),
+
+        createGlow(224,244,255),
+
+        createGlow(126,164,255)
+
+    ];
+
+
+    // ========================================================
+    // CELESTIAL BACKGROUND
+    // ========================================================
+
+    function createStars() {
+
+        const width = skySize.width;
+
+        const height = skySize.height;
+
+
+        const mobile = width<=700;
+
+
+        let count = clamp(
+
+            Math.round(
+
+                width*height/
+
+                (mobile ? 13500 : 18500)
+
+            ),
+
+            mobile ? 26 : 48,
+
+            mobile ? 45 : 116
+
+        );
+
+
+        if (lowPower) {
+
+            count = Math.round(count*.76);
+
+        }
+
+
+        stars = [];
+
+
+        for (let i=0;i<count;i++) {
+
+            const depth = Math.pow(
+
+                Math.random(),
+
+                1.65
+
+            );
+
+
+            stars.push({
+
+                x: random(0,width),
+
+                y: random(0,height),
+
+                depth,
+
+                radius: .44+depth*1.43,
+
+                vx: random(-1.2,1.2)*(1+depth),
+
+                vy: -random(.8,2.3)*(1+depth),
+
+                phase: random(0,TAU),
+
+                drift: random(.17,.42),
+
+                alpha: random(.45,.95),
+
+                color: Math.floor(
+
+                    Math.random()*glowTextures.length
+
+                )
+
+            });
+
+        }
+
+    }
+
+
+    function drawStars(delta) {
+
+        const w = skySize.width;
+
+        const h = skySize.height;
+
+
+        starCtx.clearRect(0,0,w,h);
+
+
+        for (const star of stars) {
+
+            star.x += (
+
+                star.vx+
+
+                Math.sin(time*star.drift+star.phase)*.45
+
+            )*delta;
+
+
+            star.y += star.vy*delta;
+
+
+            if (star.x<-16) star.x=w+16;
+
+            if (star.x>w+16) star.x=-16;
+
+            if (star.y<-16) star.y=h+16;
+
+
+            const pulse =
+
+                .9+.1*Math.sin(time*.65+star.phase);
+
+
+            const x = star.x+pointerX*star.depth;
+
+            const y = star.y+pointerY*star.depth;
+
+
+            const radius = star.radius*7;
+
+
+            starCtx.globalAlpha =
+
+                star.alpha*pulse;
+
+
+            starCtx.drawImage(
+
+                glowTextures[star.color],
+
+                x-radius,
+
+                y-radius,
+
+                radius*2,
+
+                radius*2
+
+            );
+
+        }
+
+
+        starCtx.globalAlpha = 1;
+
+    }
+
+
+    // ========================================================
+    // FLOWING LIGHT RIBBONS
+    // ========================================================
+
+    function drawRibbons(ctx,width,height,t,hero) {
+
+        ctx.clearRect(0,0,width,height);
+
+
+        const lineCount = hero
+
+            ? lowPower ? 14 : 28
+
+            : lowPower ? 22 : 40;
+
+
+        const gradient = ctx.createLinearGradient(
+
+            0,0,width,0
+
+        );
+
+
+        gradient.addColorStop(
+
+            0,
+
+            "rgba(34,93,220,0)"
+
+        );
+
+        gradient.addColorStop(
+
+            .12,
+
+            "rgba(61,121,255,.63)"
+
+        );
+
+        gradient.addColorStop(
+
+            .29,
+
+            "rgba(64,158,255,.97)"
+
+        );
+
+        gradient.addColorStop(
+
+            .48,
+
+            "rgba(190,242,255,1)"
+
+        );
+
+        gradient.addColorStop(
+
+            .65,
+
+            "rgba(86,202,255,.97)"
+
+        );
+
+        gradient.addColorStop(
+
+            .85,
+
+            "rgba(61,126,255,.64)"
+
+        );
+
+        gradient.addColorStop(
+
+            1,
+
+            "rgba(43,104,255,0)"
+
+        );
+
+
+        ctx.save();
+
+        ctx.globalCompositeOperation = "lighter";
+
+        ctx.lineCap = "round";
+
+
+        const step = hero
+
+            ? lowPower ? 6 : 4
+
+            : lowPower ? 4 : 2.5;
+
+
+        for (let j=0;j<lineCount;j++) {
+
+            const part = j/(lineCount-1);
+
+            const phase = part*TAU;
+
+
+            ctx.beginPath();
+
+
+            for (let x=0;x<=width+step;x+=step) {
+
+                const p = Math.min(x/width,1);
+
+
+                const envelope =
+
+                    .27+
+
+                    .73*Math.pow(
+
+                        Math.sin(Math.PI*p),
+
+                        .75
+
+                    );
+
+
+                const first = Math.sin(
+
+                    p*11.7-
+
+                    t*.46+
+
+                    phase*.54
+
+                );
+
+
+                const second = Math.sin(
+
+                    p*20.5+
+
+                    t*.38+
+
+                    phase*.72
+
+                );
+
+
+                const third = Math.sin(
+
+                    p*7.8-
+
+                    t*.29-
+
+                    phase*.5
+
+                );
+
+
+                const fourth = Math.sin(
+
+                    p*27+
+
+                    t*.23+
+
+                    phase*.32
+
+                );
+
+
+                const signal =
+
+                    first*.49+
+
+                    second*.26+
+
+                    third*.35+
+
+                    fourth*.12;
+
+
+                const amplitude = hero
+
+                    ? height*.19
+
+                    : height*.285;
+
+
+                const separation =
+
+                    (part-.5)*height*
+
+                    (hero ? .155 : .22)*
+
+                    Math.sin(p*Math.PI);
+
+
+                const y =
+
+                    height*(hero ? .49 : .5)+
+
+                    signal*amplitude*envelope+
+
+                    separation;
+
+
+                if (x===0) {
+
+                    ctx.moveTo(x,y);
+
+                } else {
+
+                    ctx.lineTo(x,y);
+
+                }
+
+            }
+
+
+            const mainLine =
+
+                j===Math.floor(lineCount*.5);
+
+
+            ctx.strokeStyle = gradient;
+
+
+            ctx.globalAlpha = mainLine
+
+                ? hero ? .7 : .95
+
+                : (
+
+                    .045+
+
+                    Math.sin(part*Math.PI)*
+
+                    (hero ? .075 : .12)
+
+                );
+
+
+            ctx.lineWidth = mainLine
+
+                ? 1.55
+
+                : .85;
+
+
+            if (mainLine) {
+
+                ctx.shadowBlur = hero ? 11 : 16;
+
+                ctx.shadowColor = "#469aff";
+
+            } else {
+
+                ctx.shadowBlur = 0;
+
+            }
+
+
+            ctx.stroke();
+
+        }
+
+
+        ctx.restore();
+
+    }
+
+
+    // ========================================================
+    // BARS VISUALIZATION
+    // ========================================================
+
+    function drawBars(ctx,w,h,t) {
+
+        const count = Math.min(
+
+            110,
+
+            Math.max(
+
+                25,
+
+                Math.floor(w/9)
+
+            )
+
+        );
+
+
+        const step = w/(count+2);
+
+
+        const gradient = ctx.createLinearGradient(
+
+            0,0,0,h
+
+        );
+
+        gradient.addColorStop(0,"#56a7ff");
+
+        gradient.addColorStop(.5,"#b3efff");
+
+        gradient.addColorStop(1,"#326ef0");
+
+
+        ctx.save();
+
+        ctx.strokeStyle = gradient;
+
+        ctx.lineCap = "round";
+
+        ctx.lineWidth = step*.48;
+
+
+        for (let i=0;i<count;i++) {
+
+            const p = i/count;
+
+
+            const envelope = Math.pow(
+
+                Math.sin(p*Math.PI),
+
+                .6
+
+            );
+
+
+            const motion =
+
+                .22+
+
+                .32*Math.abs(
+
+                    Math.sin(i*.18+t*1.15)
+
+                )+
+
+                .25*Math.abs(
+
+                    Math.sin(i*.37-t*1.6)
+
+                )+
+
+                .14*Math.abs(
+
+                    Math.cos(i*.62+t*.9)
+
+                );
+
+
+            const height = Math.max(
+
+                4,
+
+                motion*envelope*h*.82
+
+            );
+
+
+            const x = (i+1.5)*step;
+
+
+            ctx.globalAlpha =
+
+                .5+envelope*.48;
+
+
+            ctx.beginPath();
+
+            ctx.moveTo(x,(h-height)/2);
+
+            ctx.lineTo(x,(h+height)/2);
+
+            ctx.stroke();
+
+        }
+
+
+        ctx.restore();
+
+    }
+
+
+    // ========================================================
+    // CIRCLE VISUALIZATION
+    // ========================================================
+
+    function drawCircle(ctx,w,h,t) {
+
+        const size = Math.min(w,h);
+
+        const cx = w/2;
+
+        const cy = h/2;
+
+        const radius = size*.255;
+
+
+        const gradient = ctx.createLinearGradient(
+
+            cx-radius,
+
+            cy-radius,
+
+            cx+radius,
+
+            cy+radius
+
+        );
+
+
+        gradient.addColorStop(0,"#528aff");
+
+        gradient.addColorStop(.5,"#a6eaff");
+
+        gradient.addColorStop(1,"#4a87ff");
+
+
+        ctx.save();
+
+
+        const glow = ctx.createRadialGradient(
+
+            cx,cy,radius*.4,
+
+            cx,cy,radius*1.65
+
+        );
+
+
+        glow.addColorStop(0,"rgba(32,103,240,0)");
+
+        glow.addColorStop(.54,"rgba(42,118,255,.13)");
+
+        glow.addColorStop(1,"rgba(42,118,255,0)");
+
+
+        ctx.fillStyle = glow;
+
+        ctx.fillRect(0,0,w,h);
+
+
+        ctx.strokeStyle = gradient;
+
+
+        for (let ring=0;ring<3;ring++) {
+
+            ctx.globalAlpha = .33-ring*.09;
+
+            ctx.lineWidth = 1;
+
+
+            ctx.beginPath();
+
+            ctx.arc(
+
+                cx,
+
+                cy,
+
+                radius*(.83-ring*.09),
+
+                0,
+
+                TAU
+
+            );
+
+            ctx.stroke();
+
+        }
+
+
+        const count = lowPower ? 105 : 175;
+
+
+        for (let i=0;i<count;i++) {
+
+            const angle = i/count*TAU;
+
+
+            const length = size*(
+
+                .019+
+
+                .065*Math.abs(
+
+                    Math.sin(angle*6+t*.85)
+
+                )+
+
+                .036*Math.abs(
+
+                    Math.cos(angle*13-t*.68)
+
+                )
+
+            );
+
+
+            const inner = radius+
+
+                Math.sin(angle*5+t*.4)*size*.018;
+
+
+            const outer = inner+length;
+
+
+            ctx.globalAlpha =
+
+                .62+
+
+                .32*Math.abs(
+
+                    Math.sin(angle*3+t*.5)
+
+                );
+
+
+            ctx.lineWidth = 1.45;
+
+
+            ctx.beginPath();
+
+
+            ctx.moveTo(
+
+                cx+Math.cos(angle)*inner,
+
+                cy+Math.sin(angle)*inner
+
+            );
+
+
+            ctx.lineTo(
+
+                cx+Math.cos(angle)*outer,
+
+                cy+Math.sin(angle)*outer
+
+            );
+
+
+            ctx.stroke();
+
+        }
+
+
+        ctx.restore();
+
+    }
+
+
+    // ========================================================
+    // LIQUID VISUALIZATION
+    // ========================================================
+
+    function drawLiquid(ctx,w,h,t) {
+
+        const cx = w/2;
+
+        const cy = h/2;
+
+        const size = Math.min(w,h);
+
+        const radius = size*.32;
+
+
+        ctx.save();
+
+
+        const halo = ctx.createRadialGradient(
+
+            cx,
+
+            cy,
+
+            radius*.42,
+
+            cx,
+
+            cy,
+
+            radius*1.65
+
+        );
+
+
+        halo.addColorStop(
+
+            0,
+
+            "rgba(65,140,255,.25)"
+
+        );
+
+        halo.addColorStop(
+
+            .65,
+
+            "rgba(48,121,255,.13)"
+
+        );
+
+        halo.addColorStop(
+
+            1,
+
+            "rgba(36,100,255,0)"
+
+        );
+
+
+        ctx.fillStyle = halo;
+
+        ctx.fillRect(0,0,w,h);
+
+
+        const gradient = ctx.createRadialGradient(
+
+            cx-radius*.4,
+
+            cy-radius*.53,
+
+            radius*.025,
+
+            cx,
+
+            cy,
+
+            radius*1.16
+
+        );
+
+
+        gradient.addColorStop(0,"#e7fbff");
+
+        gradient.addColorStop(.13,"#93dcff");
+
+        gradient.addColorStop(.32,"#4c9bff");
+
+        gradient.addColorStop(.53,"#285ed2");
+
+        gradient.addColorStop(.74,"#122e7d");
+
+        gradient.addColorStop(.9,"#091d51");
+
+        gradient.addColorStop(1,"#508eff");
+
+
+        ctx.beginPath();
+
+
+        const segments = lowPower ? 120 : 240;
+
+
+        for (let i=0;i<=segments;i++) {
+
+            const a = i/segments*TAU;
+
+
+            const deformation =
+
+                1+
+
+                .045*Math.sin(a*4+t*.71)+
+
+                .027*Math.sin(a*7-t*.56)+
+
+                .021*Math.cos(a*3+t*.42);
+
+
+            const r = radius*deformation;
+
+
+            const x = cx+Math.cos(a)*r;
+
+            const y = cy+Math.sin(a)*r;
+
+
+            if (i===0) {
+
+                ctx.moveTo(x,y);
+
+            } else {
+
+                ctx.lineTo(x,y);
+
+            }
+
+        }
+
+
+        ctx.closePath();
+
+        ctx.fillStyle = gradient;
+
+        ctx.shadowColor = "rgba(68,144,255,.5)";
+
+        ctx.shadowBlur = 24;
+
+        ctx.fill();
+
+
+        ctx.shadowBlur = 0;
+
+        ctx.lineWidth = 1.35;
+
+        ctx.strokeStyle = "rgba(166,226,255,.78)";
+
+        ctx.stroke();
+
+
+        ctx.clip();
+
+
+        for (let i=0;i<17;i++) {
+
+            const p = i/16;
+
+
+            ctx.beginPath();
+
+
+            for (let x=-radius;x<=radius;x+=3) {
+
+                const ratio = x/radius;
+
+
+                const y =
+
+                    cy+
+
+                    (p-.5)*radius*1.55+
+
+                    Math.sin(
+
+                        ratio*3.2+
+
+                        t*.42+
+
+                        p*2.8
+
+                    )*radius*.14+
+
+                    Math.cos(
+
+                        ratio*5.2-
+
+                        t*.37+
+
+                        p*4
+
+                    )*radius*.045;
+
+
+                if (x===-radius) {
+
+                    ctx.moveTo(cx+x,y);
+
+                } else {
+
+                    ctx.lineTo(cx+x,y);
+
+                }
+
+            }
+
+
+            ctx.strokeStyle =
+
+                "rgba(183,232,255,.115)";
+
+
+            ctx.lineWidth = .85;
+
+            ctx.stroke();
+
+        }
+
+
+        ctx.restore();
+
+    }
+
+
+    // ========================================================
+    // EXPERIENCE PARTICLES
+    // ========================================================
+
+    const experienceDots = [];
+
+
+    for (let i=0;i<(lowPower ? 18 : 32);i++) {
+
+        experienceDots.push({
+
+            x: Math.random(),
+
+            y: Math.random(),
+
+            depth: random(.3,1),
+
+            phase: random(0,TAU),
+
+            velocity: random(.002,.008)
+
+        });
+
+    }
+
+
+    function drawExperienceParticles(ctx,w,h,t) {
+
+        ctx.save();
+
+
+        for (const particle of experienceDots) {
+
+            const x =
+
+                particle.x*w+
+
+                Math.sin(
+
+                    t*.15+particle.phase
+
+                )*6;
+
+
+            const y = (
+
+                (
+
+                    particle.y-
+
+                    t*particle.velocity
+
+                )%1+1
+
+            )%1*h;
+
+
+            const r = 2.5+particle.depth*4.5;
+
+
+            ctx.globalAlpha =
+
+                .3+particle.depth*.37;
+
+
+            ctx.drawImage(
+
+                glowTextures[1],
+
+                x-r,
+
+                y-r,
+
+                r*2,
+
+                r*2
+
+            );
+
+        }
+
+
+        ctx.restore();
+
+    }
+
+
+    // ========================================================
+    // INTERACTIVE EXPERIENCE CONTROLLER
+    // ========================================================
+
+    const descriptions = [
+
+        "Rhythmic columns rising and falling to illustrate the energy of different frequencies.",
+
+        "A delicate ribbon of light flowing through every rise and fall of the music.",
+
+        "A luminous circular spectrum surrounding the rhythm with a sense of space.",
+
+        "An organic liquid form that gently changes shape, inspired by sound in motion."
+
+    ];
+
+
+    function drawExperience() {
+
+        const w = expSize.width;
+
+        const h = expSize.height;
+
+
+        expCtx.clearRect(0,0,w,h);
+
+
+        switch (currentMode) {
+
+            case 0:
+
+                drawBars(expCtx,w,h,time);
+
+                break;
+
+
+            case 1:
+
+                drawRibbons(
+
+                    expCtx,
+
+                    w,
+
+                    h,
+
+                    time*1.7,
+
+                    false
+
+                );
+
+                break;
+
+
+            case 2:
+
+                drawCircle(expCtx,w,h,time);
+
+                break;
+
+
+            case 3:
+
+                drawLiquid(expCtx,w,h,time);
+
+                break;
+
+        }
+
+
+        drawExperienceParticles(
+
+            expCtx,
+
+            w,
+
+            h,
+
+            time
+
+        );
+
+    }
+
+
+    const modeButtons = document.querySelectorAll(
+
+        ".mode-button"
+
+    );
+
+
+    modeButtons.forEach(button=>{
+
+        button.addEventListener("click",()=>{
+
+            currentMode = Number(button.dataset.mode);
+
+
+            modeButtons.forEach(item=>{
+
+                item.setAttribute(
+
+                    "aria-pressed",
+
+                    String(item===button)
+
+                );
+
+            });
+
+
+            $("modeNumber").textContent =
+
+                String(currentMode+1).padStart(2,"0")+
+
+                " / 04";
+
+
+            $("modeDescription").textContent =
+
+                descriptions[currentMode];
+
+
+            drawExperience();
+
+        });
+
+    });
+
+
+    // ========================================================
+    // VISIBILITY OPTIMIZATION
+    // ========================================================
+
+    if ("IntersectionObserver" in window) {
+
+        const canvasObserver = new IntersectionObserver(
+
+            entries=>{
+
+                entries.forEach(entry=>{
+
+                    if (entry.target===heroCanvas) {
+
+                        heroVisible = entry.isIntersecting;
+
+                    }
+
+
+                    if (entry.target===experienceCanvas) {
+
+                        experienceVisible = entry.isIntersecting;
+
+                    }
+
+                });
+
+
+                if (motionPaused) {
+
+                    render(0);
+
+                }
+
+            },
+
+            {
+
+                rootMargin: "80px"
+
+            }
+
+        );
+
+
+        canvasObserver.observe(heroCanvas);
+
+        canvasObserver.observe(experienceCanvas);
+
+    }
+
+
+    // ========================================================
+    // POINTER PARALLAX
+    // ========================================================
+
+    window.addEventListener("pointermove",event=>{
+
+        if (
+
+            motionPaused ||
+
+            lowPower ||
+
+            event.pointerType==="touch"
+
+        ) {
+
+            return;
+
+        }
+
+
+        targetX = (
+
+            .5-event.clientX/window.innerWidth
+
+        )*14;
+
+
+        targetY = (
+
+            .5-event.clientY/window.innerHeight
+
+        )*14;
+
+
+    },{passive:true});
+
+
+    window.addEventListener("blur",()=>{
+
+        targetX = 0;
+
+        targetY = 0;
+
+    });
+
+
+    // ========================================================
+    // RESIZE
+    // ========================================================
+
+    function resize() {
+
+        skySize = prepareCanvas(
+
+            starCanvas,
+
+            starCtx
+
+        );
+
+
+        heroSize = prepareCanvas(
+
+            heroCanvas,
+
+            heroCtx
+
+        );
+
+
+        expSize = prepareCanvas(
+
+            experienceCanvas,
+
+            expCtx
+
+        );
+
+
+        createStars();
+
+        render(0);
+
+
+        if (window.innerWidth>900) {
+
+            closeMenu();
+
+        }
+
+    }
+
+
+    window.addEventListener("resize",()=>{
+
+        if (resizeId!==null) return;
+
+
+        resizeId = requestAnimationFrame(()=>{
+
+            resizeId = null;
+
+            resize();
+
+        });
+
+    },{passive:true});
+
+
+    // ========================================================
+    // MASTER RENDERER
+    // ========================================================
+
+    function render(delta) {
+
+        const smoothing =
+
+            1-Math.exp(-delta*2.5);
+
+
+        pointerX += (
+
+            targetX-pointerX
+
+        )*smoothing;
+
+
+        pointerY += (
+
+            targetY-pointerY
+
+        )*smoothing;
+
+
+        drawStars(delta);
+
+
+        if (heroVisible) {
+
+            drawRibbons(
+
+                heroCtx,
+
+                heroSize.width,
+
+                heroSize.height,
+
+                time,
+
+                true
+
+            );
+
+        }
+
+
+        if (experienceVisible) {
+
+            drawExperience();
+
+        }
+
+    }
+
+
+    function animate(timestamp) {
+
+        animationId = null;
+
+
+        if (
+
+            motionPaused ||
+
+            document.hidden
+
+        ) {
+
+            return;
+
+        }
+
+
+        const fps = lowPower
+
+            ? 20
+
+            : window.innerWidth<700
+
+                ? 24
+
+                : 30;
+
+
+        const interval = 1000/fps;
+
+
+        if (
+
+            !lastFrame ||
+
+            timestamp-lastFrame>=interval-.5
+
+        ) {
+
+            const delta = lastFrame
+
+                ? Math.min(
+
+                    (timestamp-lastFrame)/1000,
+
+                    .075
+
+                )
+
+                : 0;
+
+
+            lastFrame = timestamp;
+
+            time += delta;
+
+
+            render(delta);
+
+        }
+
+
+        animationId = requestAnimationFrame(
+
+            animate
+
+        );
+
+    }
+
+
+    // ========================================================
+    // MOTION CONTROLS
+    // ========================================================
+
+    function syncMotion() {
+
+        if (animationId!==null) {
+
+            cancelAnimationFrame(animationId);
+
+            animationId = null;
+
+        }
+
+
+        lastFrame = 0;
+
+
+        document.body.classList.toggle(
+
+            "motion-paused",
+
+            motionPaused
+
+        );
+
+
+        $("motionToggle").textContent = motionPaused
+
+            ? "Enable motion"
+
+            : "Pause motion";
+
+
+        if (
+
+            !motionPaused &&
+
+            !document.hidden
+
+        ) {
+
+            animationId = requestAnimationFrame(
+
+                animate
+
+            );
+
+        } else {
+
+            render(0);
+
+        }
+
+    }
+
+
+    $("motionToggle").addEventListener("click",()=>{
+
+        motionPaused = !motionPaused;
+
+        syncMotion();
+
+    });
+
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        syncMotion
+
+    );
+
+
+    if (motionQuery.addEventListener) {
+
+        motionQuery.addEventListener("change",event=>{
+
+            motionPaused = event.matches;
+
+            syncMotion();
+
+        });
+
+    }
+
+
+    // ========================================================
+    // INITIALIZATION
+    // ========================================================
+
+    resize();
+
+    syncMotion();
+
+
+    console.info(
+
+        "PeRit — The Sound Universe initialized."
+
+    );
+
+})();
+
+</script>
+
+</body>
+
+</html>
