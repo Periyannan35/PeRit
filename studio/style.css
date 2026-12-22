@@ -11936,59 +11936,55 @@ html:not(.pr-first-entry) .pr-first-loader {
 }
 
 /* ============================================================
-   PIXEL-BY-PIXEL APP ENTRANCE
+   TOP-TO-BOTTOM FADE APP ENTRANCE
 ============================================================ */
 
 .pr-pixel-reveal .app {
     visibility: visible;
-    animation: prAppPixelReveal 1.35s steps(14, end) both;
+    animation: prAppTopFade 1.4s cubic-bezier(.22, 1, .36, 1) both;
 }
 
 .pr-pixel-reveal .app-header {
-    animation: prTopPixelReveal 850ms steps(9, end) 80ms both;
+    animation: prContentFade 850ms cubic-bezier(.22, 1, .36, 1) 80ms both;
 }
 
 .pr-pixel-reveal .player-shell {
-    animation: prTopPixelReveal 950ms steps(10, end) 180ms both;
+    animation: prContentFade 950ms cubic-bezier(.22, 1, .36, 1) 180ms both;
 }
 
 .pr-pixel-reveal .studio-panel {
-    animation: prTopPixelReveal 1s steps(11, end) 300ms both;
+    animation: prContentFade 1s cubic-bezier(.22, 1, .36, 1) 300ms both;
 }
 
 .pr-pixel-reveal .library-sidebar {
-    animation: prTopPixelReveal 1s steps(11, end) 380ms both;
+    animation: prContentFade 1s cubic-bezier(.22, 1, .36, 1) 380ms both;
 }
 
 .pr-pixel-reveal .app-footer {
-    animation: prTopPixelReveal 700ms steps(8, end) 480ms both;
+    animation: prContentFade 700ms cubic-bezier(.22, 1, .36, 1) 480ms both;
 }
 
-@keyframes prAppPixelReveal {
-    0% {
-        clip-path: inset(0 100% 100% 0);
-        filter: brightness(.35);
-    }
-    48% {
-        clip-path: inset(0 48% 48% 0);
-        filter: brightness(.72);
-    }
-    100% {
-        clip-path: inset(0 0 0 0);
-        filter: brightness(1);
-    }
-}
-
-@keyframes prTopPixelReveal {
+@keyframes prAppTopFade {
     0% {
         opacity: 0;
-        clip-path: inset(0 100% 0 0);
-        transform: translateY(10px);
+        filter: blur(8px);
     }
     100% {
         opacity: 1;
-        clip-path: inset(0 0 0 0);
+        filter: blur(0);
+    }
+}
+
+@keyframes prContentFade {
+    0% {
+        opacity: 0;
+        transform: translateY(-12px);
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 1;
         transform: translateY(0);
+        filter: blur(0);
     }
 }
 
@@ -12008,6 +12004,7 @@ html:not(.pr-first-entry) .pr-first-loader {
     .pr-pixel-reveal .app-footer {
         animation: none !important;
         clip-path: none;
+        filter: none;
         opacity: 1;
     }
 

@@ -20,7 +20,7 @@ PeRit is a browser-based personal audio studio for enhancing, visualizing, and e
 ## Project Structure
 
 ```text
-landing.html               Marketing and landing page
+index.html                 Marketing and landing page
 studio/index.html          Audio studio application
 studio/app.js              Application controller and UI state
 studio/audio-engine.js     Web Audio processing and WAV export
@@ -33,7 +33,7 @@ studio/sw.js               Service worker
 
 ## Run Locally
 
-Open `landing.html` directly for the landing page.
+Open `index.html` directly for the landing page.
 
 For the studio, serve the workspace with a local HTTP server:
 
